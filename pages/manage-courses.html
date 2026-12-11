@@ -1,0 +1,573 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Kelola Materi | RuangUTBK</title>
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- BOOTSTRAP CSS -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- BOOTSTRAP ICONS -->
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    >
+
+    <!-- CUSTOM CSS -->
+    <link rel="stylesheet" href="../assets/style.css">
+
+</head>
+
+<body class="dashboard-body">
+
+    <div class="admin-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="admin-sidebar" id="adminSidebar"></aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="admin-main">
+
+            <!-- TOPBAR -->
+            <header class="admin-topbar">
+
+                <div>
+                    <h5 class="mb-1">Kelola Materi</h5>
+                    <small class="text-muted">Administrator RuangUTBK</small>
+                </div>
+
+                <div class="admin-profile">
+
+                    <div class="admin-avatar">
+                        <i class="bi bi-person-fill"></i>
+                    </div>
+
+                    <div>
+                        <strong>Administrator</strong>
+                        <small>Admin RuangUTBK</small>
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- DASHBOARD CONTENT -->
+            <section class="dashboard-content">
+
+                <!-- PAGE HEADING -->
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+
+                    <div>
+                        <h4 class="fw-bold mb-1">Data Materi</h4>
+
+                        <p class="text-muted mb-0">
+                            Kelola video pembelajaran dan ringkasan materi UTBK.
+                        </p>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="btn btn-primary"
+                        data-bs-toggle="modal"
+                        data-bs-target="#courseModal"
+                        id="addCourseBtn"
+                    >
+                        <i class="bi bi-plus-lg me-1"></i>
+                        Tambah Materi
+                    </button>
+
+                </div>
+
+
+                <!-- ALERT -->
+                <div id="alertContainer"></div>
+
+
+                <!-- DAFTAR MATERI -->
+                <div class="dashboard-panel">
+
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+
+                        <div>
+                            <h5 class="fw-bold mb-1">Daftar Materi</h5>
+
+                            <small class="text-muted">
+                                Materi yang sudah dipublikasikan dan dapat diakses siswa.
+                            </small>
+                        </div>
+
+                        <span class="badge bg-light text-dark" id="courseCount">
+                            0 Materi
+                        </span>
+
+                    </div>
+
+
+                    <!-- SEARCH DAN FILTER -->
+                    <div class="row g-2 mb-3">
+
+                        <div class="col-md-6">
+
+                            <div class="input-group">
+
+                                <span class="input-group-text bg-white">
+                                    <i class="bi bi-search"></i>
+                                </span>
+
+                                <input
+                                    type="search"
+                                    class="form-control"
+                                    id="searchCourse"
+                                    placeholder="Cari judul atau topik materi..."
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-md-6">
+
+                            <select class="form-select" id="filterCategory">
+
+                                <option value="">Semua Subtes</option>
+
+                                <option value="Penalaran Umum">
+                                    Penalaran Umum
+                                </option>
+
+                                <option value="Pengetahuan dan Pemahaman Umum">
+                                    Pengetahuan dan Pemahaman Umum
+                                </option>
+
+                                <option value="Pemahaman Bacaan dan Menulis">
+                                    Pemahaman Bacaan dan Menulis
+                                </option>
+
+                                <option value="Pengetahuan Kuantitatif">
+                                    Pengetahuan Kuantitatif
+                                </option>
+
+                                <option value="Literasi Bahasa Indonesia">
+                                    Literasi Bahasa Indonesia
+                                </option>
+
+                                <option value="Literasi Bahasa Inggris">
+                                    Literasi Bahasa Inggris
+                                </option>
+
+                                <option value="Penalaran Matematika">
+                                    Penalaran Matematika
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- TABLE -->
+                    <div class="table-responsive">
+
+                        <table class="table align-middle">
+
+                            <thead>
+                                <tr>
+                                    <th>No.</th>
+                                    <th>Nama Materi</th>
+                                    <th>Subtes</th>
+                                    <th>Pengajar</th>
+                                    <th>Video</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="courseTableBody">
+
+                                <tr>
+                                    <td colspan="6" class="text-center py-4">
+
+                                        <div class="spinner-border spinner-border-sm text-primary"></div>
+
+                                        <span class="ms-2">
+                                            Memuat data materi...
+                                        </span>
+
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer class="admin-footer">
+                &copy; 2026 RuangUTBK. All Rights Reserved.
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- ======================================
+         MODAL TAMBAH / EDIT MATERI
+    ======================================= -->
+
+    <div class="modal fade" id="courseModal" tabindex="-1" aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title fw-bold" id="modalTitle">
+                        Tambah Materi
+                    </h5>
+
+                    <button
+                        type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Tutup"
+                    ></button>
+
+                </div>
+
+
+                <form id="courseForm">
+
+                    <div class="modal-body">
+
+                        <input type="hidden" id="courseId">
+
+
+                        <!-- JUDUL MATERI -->
+                        <div class="mb-3">
+
+                            <label for="courseTitle" class="form-label">
+                                Judul Materi
+                            </label>
+
+                            <input
+                                type="text"
+                                class="form-control"
+                                id="courseTitle"
+                                placeholder="Contoh: Mengenal Penalaran Deduktif"
+                                maxlength="200"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- SUBTES DAN TOPIK -->
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+
+                                <label for="courseCategory" class="form-label">
+                                    Subtes UTBK
+                                </label>
+
+                                <select
+                                    class="form-select"
+                                    id="courseCategory"
+                                    required
+                                >
+
+                                    <option value="">Pilih subtes</option>
+
+                                    <option value="Penalaran Umum">
+                                        Penalaran Umum
+                                    </option>
+
+                                    <option value="Pengetahuan dan Pemahaman Umum">
+                                        Pengetahuan dan Pemahaman Umum
+                                    </option>
+
+                                    <option value="Pemahaman Bacaan dan Menulis">
+                                        Pemahaman Bacaan dan Menulis
+                                    </option>
+
+                                    <option value="Pengetahuan Kuantitatif">
+                                        Pengetahuan Kuantitatif
+                                    </option>
+
+                                    <option value="Literasi Bahasa Indonesia">
+                                        Literasi Bahasa Indonesia
+                                    </option>
+
+                                    <option value="Literasi Bahasa Inggris">
+                                        Literasi Bahasa Inggris
+                                    </option>
+
+                                    <option value="Penalaran Matematika">
+                                        Penalaran Matematika
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <div class="col-md-6 mb-3">
+
+                                <label for="courseTopic" class="form-label">
+                                    Subbab / Topik
+                                </label>
+
+                                <input
+                                    type="text"
+                                    class="form-control"
+                                    id="courseTopic"
+                                    placeholder="Contoh: Penalaran Deduktif"
+                                    maxlength="200"
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- PENGAJAR -->
+                        <div class="mb-3">
+
+                            <label for="courseInstructor" class="form-label">
+                                Pengajar
+                            </label>
+
+                            <select
+                                class="form-select"
+                                id="courseInstructor"
+                                required
+                            >
+
+                                <option value="">
+                                    Memuat data pengajar...
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- VIDEO -->
+                        <div class="mb-3">
+
+                            <label for="courseVideo" class="form-label">
+                                Link Video YouTube
+                            </label>
+
+                            <input
+                                type="url"
+                                class="form-control"
+                                id="courseVideo"
+                                placeholder="https://www.youtube.com/watch?v=..."
+                                required
+                            >
+
+                            <small class="text-muted">
+                                Gunakan video YouTube publik atau unlisted
+                                yang mengizinkan penyematan.
+                            </small>
+
+                        </div>
+
+
+                        <!-- DESKRIPSI -->
+                        <div class="mb-3">
+
+                            <label for="courseDescription" class="form-label">
+                                Deskripsi Materi
+                            </label>
+
+                            <textarea
+                                class="form-control"
+                                id="courseDescription"
+                                rows="2"
+                                placeholder="Penjelasan singkat mengenai materi..."
+                            ></textarea>
+
+                        </div>
+
+
+                        <!-- RINGKASAN -->
+                        <div class="mb-3">
+
+                            <label for="courseSummary" class="form-label">
+                                Ringkasan Materi
+                            </label>
+
+                            <textarea
+                                class="form-control"
+                                id="courseSummary"
+                                rows="4"
+                                placeholder="Tuliskan poin-poin penting yang dipelajari siswa..."
+                            ></textarea>
+
+                        </div>
+
+
+                        <!-- THUMBNAIL -->
+                        <div class="mb-3">
+
+                            <label for="courseThumbnail" class="form-label">
+                                Link Thumbnail (Opsional)
+                            </label>
+
+                            <input
+                                type="url"
+                                class="form-control"
+                                id="courseThumbnail"
+                                placeholder="https://..."
+                            >
+
+                        </div>
+
+
+                        <!-- STATUS PUBLIKASI -->
+                        <div class="form-check">
+
+                            <input
+                                class="form-check-input"
+                                type="checkbox"
+                                id="courseActive"
+                                checked
+                            >
+
+                            <label class="form-check-label" for="courseActive">
+                                Publikasikan materi kepada siswa
+                            </label>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- FOOTER MODAL -->
+                    <div class="modal-footer">
+
+                        <button
+                            type="button"
+                            class="btn btn-light"
+                            data-bs-dismiss="modal"
+                        >
+                            Batal
+                        </button>
+
+                        <button
+                            type="submit"
+                            class="btn btn-primary"
+                            id="saveCourseBtn"
+                        >
+                            <i class="bi bi-save me-1"></i>
+                            Simpan Materi
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ======================================
+         MODAL KONFIRMASI HAPUS
+    ======================================= -->
+
+    <div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+
+            <div class="modal-content">
+
+                <div class="modal-body text-center p-4">
+
+                    <i class="bi bi-exclamation-circle text-danger fs-1"></i>
+
+                    <h5 class="fw-bold mt-3">
+                        Hapus Materi?
+                    </h5>
+
+                    <p class="text-muted">
+                        Materi yang dihapus tidak dapat dikembalikan.
+                    </p>
+
+                    <input type="hidden" id="deleteCourseId">
+
+
+                    <div class="d-flex gap-2">
+
+                        <button
+                            type="button"
+                            class="btn btn-light w-50"
+                            data-bs-dismiss="modal"
+                        >
+                            Batal
+                        </button>
+
+                        <button
+                            type="button"
+                            class="btn btn-danger w-50"
+                            id="confirmDeleteBtn"
+                        >
+                            Hapus
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="../assets/supabase.js"></script>
+
+    <script src="../assets/admin-layout.js"></script>
+
+    <script src="../assets/manage-courses.js"></script>
+
+</body>
+</html>

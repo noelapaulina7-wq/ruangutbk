@@ -1,0 +1,509 @@
+
+/* ==========================================
+   RUANGUTBK - INSTRUCTOR PAGE
+========================================== */
+
+.instructor-page {
+    padding-top: 28px;
+}
+
+
+/* ==========================================
+   PAGE HEADING
+========================================== */
+
+.instructor-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 28px;
+}
+
+.instructor-eyebrow {
+    display: inline-block;
+    color: #5276c7;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+}
+
+.instructor-heading h2 {
+    color: #172b4d;
+    font-size: 27px;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+.instructor-heading p {
+    color: #778399;
+    font-size: 14px;
+    line-height: 1.7;
+    max-width: 650px;
+    margin-bottom: 0;
+}
+
+.instructor-add-btn {
+    white-space: nowrap;
+    border-radius: 9px;
+    padding: 11px 18px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* ==========================================
+   SUMMARY
+========================================== */
+
+.instructor-summary {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: #ffffff;
+    border: 1px solid #e9edf4;
+    border-radius: 13px;
+    padding: 17px 20px;
+    width: 240px;
+    margin-bottom: 28px;
+}
+
+.instructor-summary-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    background: #edf3ff;
+    color: #5276c7;
+    font-size: 21px;
+}
+
+.instructor-summary span {
+    display: block;
+    color: #8490a3;
+    font-size: 12px;
+    margin-bottom: 3px;
+}
+
+.instructor-summary h3 {
+    color: #172b4d;
+    font-size: 23px;
+    font-weight: 700;
+    margin: 0;
+}
+
+
+/* ==========================================
+   SEARCH
+========================================== */
+
+.instructor-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.instructor-search {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    width: 100%;
+    max-width: 480px;
+    background: #ffffff;
+    border: 1px solid #e5eaf2;
+    border-radius: 10px;
+    padding: 0 15px;
+    color: #94a0b2;
+}
+
+.instructor-search i {
+    font-size: 16px;
+}
+
+.instructor-search input {
+    width: 100%;
+    border: none;
+    outline: none;
+    padding: 12px 0;
+    color: #263650;
+    background: transparent;
+    font-size: 13px;
+}
+
+.instructor-search input::placeholder {
+    color: #a0aaba;
+}
+
+#searchResultInfo {
+    color: #8994a6;
+    font-size: 12px;
+}
+
+
+/* ==========================================
+   INSTRUCTOR GRID
+========================================== */
+
+.instructor-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.instructor-card {
+    background: #ffffff;
+    border: 1px solid #e9edf4;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.instructor-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(32, 58, 100, 0.09);
+}
+
+
+/* ==========================================
+   PROFILE PHOTO
+========================================== */
+
+.instructor-photo-wrapper {
+    position: relative;
+    height: 190px;
+    background: #edf2fa;
+    overflow: hidden;
+}
+
+.instructor-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 35%;
+}
+
+.instructor-photo-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    color: #8da2c5;
+    font-size: 65px;
+    background: linear-gradient(135deg, #edf3ff, #e4ebf7);
+}
+
+
+/* ==========================================
+   CARD BODY
+========================================== */
+
+.instructor-card-body {
+    padding: 20px;
+}
+
+.instructor-subject {
+    display: inline-block;
+    background: #edf3ff;
+    color: #4c6fc0;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 6px 10px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+}
+
+.instructor-name {
+    color: #1d304d;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 7px;
+}
+
+.instructor-university {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    color: #64738a;
+    font-size: 12px;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+.instructor-university i {
+    color: #5276c7;
+    font-size: 15px;
+    margin-top: 1px;
+}
+
+.instructor-info-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border-top: 1px solid #edf0f5;
+    border-bottom: 1px solid #edf0f5;
+    padding: 14px 0;
+    margin-bottom: 13px;
+}
+
+.instructor-info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    color: #68768b;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.instructor-info-item i {
+    color: #7d91b3;
+    font-size: 14px;
+    margin-top: 1px;
+}
+
+.instructor-description {
+    color: #78859a;
+    font-size: 12px;
+    line-height: 1.7;
+    min-height: 60px;
+    margin-bottom: 15px;
+    overflow-wrap: anywhere;
+}
+
+.instructor-email {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #6d7d94;
+    font-size: 11px;
+    overflow-wrap: anywhere;
+    margin-bottom: 16px;
+}
+
+.instructor-email i {
+    color: #8a9bb8;
+}
+
+.instructor-card-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.instructor-card-actions button {
+    flex: 1;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 8px;
+    padding: 8px 10px;
+}
+
+
+/* ==========================================
+   LOADING AND EMPTY STATE
+========================================== */
+
+.instructor-loading,
+.instructor-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 55px 20px;
+    background: #ffffff;
+    border: 1px dashed #dce3ee;
+    border-radius: 14px;
+}
+
+.instructor-loading p {
+    color: #8290a5;
+    font-size: 13px;
+    margin-top: 13px;
+    margin-bottom: 0;
+}
+
+.instructor-empty i {
+    color: #a2b1c8;
+    font-size: 42px;
+}
+
+.instructor-empty h5 {
+    color: #30425f;
+    font-size: 16px;
+    font-weight: 700;
+    margin-top: 12px;
+}
+
+.instructor-empty p {
+    color: #8995a7;
+    font-size: 13px;
+    margin-bottom: 0;
+}
+
+
+/* ==========================================
+   MODAL FORM
+========================================== */
+
+.instructor-modal-content {
+    border: none;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.instructor-modal-content .modal-header {
+    padding: 20px 24px;
+}
+
+.instructor-modal-content .modal-title {
+    color: #203451;
+    font-weight: 700;
+    font-size: 18px;
+}
+
+.instructor-modal-content .modal-body {
+    padding: 22px 24px;
+}
+
+.instructor-modal-content .modal-footer {
+    padding: 16px 24px;
+}
+
+.instructor-form-section {
+    margin-bottom: 25px;
+}
+
+.instructor-form-section:last-child {
+    margin-bottom: 0;
+}
+
+.instructor-form-section h6 {
+    color: #304766;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.instructor-modal-content .form-label {
+    color: #485a74;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.instructor-modal-content .form-control,
+.instructor-modal-content .form-select {
+    border-color: #e1e7f0;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 13px;
+}
+
+.instructor-modal-content .form-control:focus,
+.instructor-modal-content .form-select:focus {
+    border-color: #7797df;
+    box-shadow: 0 0 0 3px rgba(82, 118, 199, 0.12);
+}
+
+.instructor-modal-content small {
+    display: block;
+    font-size: 11px;
+    margin-top: 6px;
+}
+
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 1199px) {
+
+    .instructor-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+@media (max-width: 767px) {
+
+    .instructor-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .instructor-heading h2 {
+        font-size: 23px;
+    }
+
+    .instructor-add-btn {
+        width: 100%;
+    }
+
+    .instructor-summary {
+        width: 100%;
+    }
+
+    .instructor-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .instructor-search {
+        max-width: 100%;
+    }
+
+    .instructor-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .instructor-photo-wrapper {
+        height: 210px;
+    }
+
+}
+
+/* ===== PERBAIKAN SCROLL MODAL PENGAJAR ===== */
+
+#instructorModal .modal-dialog {
+    max-height: calc(100vh - 2rem);
+    display: flex;
+    align-items: center;
+}
+
+#instructorModal .modal-content {
+    max-height: calc(100vh - 2rem);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+#instructorModal .modal-header {
+    flex-shrink: 0;
+}
+
+#instructorModal .modal-body {
+    overflow-y: auto;
+    flex: 1 1 auto;
+    min-height: 0;
+    overscroll-behavior: contain;
+}
+
+#instructorModal .modal-footer {
+    flex-shrink: 0;
+    background: #fff;
+    border-top: 1px solid #e9edf3;
+}
+
+@media (max-width: 576px) {
+    #instructorModal .modal-dialog {
+        margin: 0.5rem;
+        max-height: calc(100vh - 1rem);
+    }
+
+    #instructorModal .modal-content {
+        max-height: calc(100vh - 1rem);
+    }
+}

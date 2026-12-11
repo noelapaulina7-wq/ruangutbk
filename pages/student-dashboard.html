@@ -1,0 +1,844 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard Siswa | RuangUTBK</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Roboto", sans-serif;
+        background: #f5f8fd;
+        color: #172b4d;
+      }
+
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 250px;
+        padding: 28px 20px;
+        background: #fff;
+        border-right: 1px solid #e9eef7;
+        z-index: 1000;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 0 8px;
+        margin-bottom: 42px;
+      }
+
+      .brand-icon {
+        width: 42px;
+        height: 42px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #eaf1ff;
+        color: #2563eb;
+        border-radius: 12px;
+        font-size: 21px;
+      }
+
+      .brand-name {
+        font-size: 19px;
+        font-weight: 800;
+        color: #172b4d;
+        margin: 0;
+      }
+
+      .brand-name span {
+        color: #2563eb;
+      }
+
+      .menu-label {
+        padding: 0 10px;
+        margin-bottom: 12px;
+        color: #94a3b8;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+
+      .sidebar-menu {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+      }
+
+      .sidebar-menu a {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        padding: 12px 14px;
+        color: #718096;
+        font-size: 14px;
+        font-weight: 500;
+        text-decoration: none;
+        border-radius: 10px;
+        transition: 0.2s;
+      }
+
+      .sidebar-menu a i {
+        font-size: 18px;
+      }
+
+      .sidebar-menu a.active,
+      .sidebar-menu a:hover {
+        color: #2563eb;
+        background: #eaf1ff;
+      }
+
+      .sidebar-bottom {
+        position: absolute;
+        left: 20px;
+        right: 20px;
+        bottom: 25px;
+      }
+
+      .logout-button {
+        width: 100%;
+        padding: 12px 14px;
+        border: none;
+        border-radius: 10px;
+        background: #fff1f2;
+        color: #e11d48;
+        text-align: left;
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .logout-button i {
+        margin-right: 10px;
+      }
+
+      .main-content {
+        margin-left: 250px;
+        padding: 32px 38px;
+        min-height: 100vh;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 32px;
+      }
+
+      .topbar h4 {
+        margin: 0;
+        font-size: 20px;
+        font-weight: 700;
+      }
+
+      .student-profile {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+      }
+
+      .student-avatar {
+        width: 42px;
+        height: 42px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: #eaf1ff;
+        color: #2563eb;
+        font-size: 19px;
+      }
+
+      .student-info strong {
+        display: block;
+        font-size: 13px;
+      }
+
+      .student-info span {
+        color: #94a3b8;
+        font-size: 11px;
+      }
+
+      .welcome-card {
+        position: relative;
+        overflow: hidden;
+        padding: 35px;
+        margin-bottom: 28px;
+        border-radius: 18px;
+        background: linear-gradient(120deg, #1d4ed8, #3b82f6);
+        color: #fff;
+      }
+
+      .welcome-card::after {
+        content: "";
+        position: absolute;
+        width: 230px;
+        height: 230px;
+        right: -50px;
+        top: -85px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.09);
+      }
+
+      .welcome-card h2 {
+        position: relative;
+        z-index: 1;
+        font-size: 25px;
+        font-weight: 700;
+        margin-bottom: 12px;
+      }
+
+      .welcome-card p {
+        position: relative;
+        z-index: 1;
+        max-width: 540px;
+        margin-bottom: 0;
+        color: #e1ebff;
+        font-size: 14px;
+        line-height: 1.8;
+      }
+
+      .section-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 18px;
+      }
+
+      .section-heading h5 {
+        margin: 0;
+        font-size: 17px;
+        font-weight: 700;
+      }
+
+      .section-heading p {
+        margin: 5px 0 0;
+        color: #94a3b8;
+        font-size: 12px;
+      }
+
+      .stat-card {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 22px;
+        background: #fff;
+        border: 1px solid #e9eef7;
+        border-radius: 14px;
+      }
+
+      .stat-icon {
+        width: 48px;
+        height: 48px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px;
+        background: #eaf1ff;
+        color: #2563eb;
+        font-size: 21px;
+      }
+
+      .stat-info span {
+        display: block;
+        color: #94a3b8;
+        font-size: 12px;
+        margin-bottom: 5px;
+      }
+
+      .stat-info h4 {
+        margin: 0;
+        font-size: 23px;
+        font-weight: 700;
+      }
+
+      .dashboard-section {
+        margin-top: 35px;
+      }
+
+      .content-card {
+        height: 100%;
+        padding: 23px;
+        background: #fff;
+        border: 1px solid #e9eef7;
+        border-radius: 14px;
+      }
+
+      .target-score {
+        font-size: 34px;
+        font-weight: 800;
+        color: #2563eb;
+        margin: 12px 0 5px;
+      }
+
+      .target-detail {
+        color: #718096;
+        font-size: 13px;
+        line-height: 1.8;
+      }
+
+      .target-empty {
+        padding: 18px;
+        background: #f8faff;
+        border-radius: 10px;
+        color: #718096;
+        font-size: 13px;
+      }
+
+      .primary-button {
+        padding: 10px 16px;
+        border: none;
+        border-radius: 9px;
+        background: #2563eb;
+        color: #fff;
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      .secondary-button {
+        padding: 9px 14px;
+        border: 1px solid #dce4f0;
+        border-radius: 9px;
+        background: #fff;
+        color: #2563eb;
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      .progress {
+        height: 9px;
+        background: #eaf1ff;
+        border-radius: 20px;
+      }
+
+      .progress-bar {
+        background: #2563eb;
+        border-radius: 20px;
+      }
+
+      .progress-label {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 9px;
+        font-size: 12px;
+        color: #718096;
+      }
+
+      .course-section {
+        margin-top: 35px;
+      }
+
+      .course-card {
+        height: 100%;
+        padding: 22px;
+        background: #fff;
+        border: 1px solid #e9eef7;
+        border-radius: 14px;
+        transition: 0.2s;
+      }
+
+      .course-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 25px rgba(30, 64, 120, 0.07);
+      }
+
+      .course-icon {
+        width: 45px;
+        height: 45px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 17px;
+        border-radius: 12px;
+        background: #eaf1ff;
+        color: #2563eb;
+        font-size: 20px;
+      }
+
+      .course-category {
+        display: inline-block;
+        padding: 5px 10px;
+        margin-bottom: 12px;
+        border-radius: 20px;
+        background: #f0f5ff;
+        color: #2563eb;
+        font-size: 11px;
+        font-weight: 600;
+      }
+
+      .course-card h6 {
+        font-size: 16px;
+        font-weight: 700;
+        line-height: 1.5;
+        margin-bottom: 9px;
+      }
+
+      .course-card p {
+        min-height: 45px;
+        color: #718096;
+        font-size: 12px;
+        line-height: 1.7;
+        margin-bottom: 18px;
+      }
+
+      .course-button {
+        width: 100%;
+        padding: 10px;
+        border: none;
+        border-radius: 9px;
+        background: #2563eb;
+        color: #fff;
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      .course-button:disabled {
+        background: #eaf1ff;
+        color: #2563eb;
+        cursor: default;
+      }
+
+      .empty-state {
+        padding: 35px 20px;
+        background: #fff;
+        border: 1px dashed #dce4f0;
+        border-radius: 14px;
+        text-align: center;
+      }
+
+      .empty-state i {
+        color: #94a3b8;
+        font-size: 35px;
+      }
+
+      .empty-state h6 {
+        margin-top: 14px;
+        font-weight: 700;
+      }
+
+      .empty-state p {
+        margin: 8px 0 0;
+        color: #94a3b8;
+        font-size: 13px;
+      }
+
+      #dashboardMessage {
+        display: none;
+        margin-bottom: 20px;
+        font-size: 13px;
+      }
+
+      .mobile-menu-button {
+        display: none;
+        border: none;
+        background: transparent;
+        color: #172b4d;
+        font-size: 23px;
+      }
+
+      .chart-container {
+        position: relative;
+        width: 100%;
+        min-height: 260px;
+      }
+
+      @media (max-width: 900px) {
+        .sidebar {
+          transform: translateX(-100%);
+          transition: 0.25s;
+        }
+
+        .sidebar.show {
+          transform: translateX(0);
+        }
+
+        .main-content {
+          margin-left: 0;
+          padding: 25px 20px;
+        }
+
+        .mobile-menu-button {
+          display: block;
+        }
+        .topbar {
+          gap: 12px;
+        }
+      }
+
+      @media (max-width: 576px) {
+        .main-content {
+          padding: 20px 15px;
+        }
+        .welcome-card {
+          padding: 25px 22px;
+        }
+        .welcome-card h2 {
+          font-size: 21px;
+        }
+        .student-info {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-icon">
+          <i class="bi bi-mortarboard-fill"></i>
+        </div>
+        <h2 class="brand-name">Ruang<span>UTBK</span></h2>
+      </div>
+
+      <div class="menu-label">Menu Belajar</div>
+
+      <nav class="sidebar-menu">
+        <a href="student-dashboard.html" class="active">
+          <i class="bi bi-grid"></i>
+          Dashboard
+        </a>
+
+        <a href="student-materials.html">
+          <i class="bi bi-journal-bookmark"></i>
+          Materi Belajar
+        </a>
+
+        <a href="student-practice.html">
+          <i class="bi bi-pencil-square"></i>
+          Latihan Soal
+        </a>
+
+        <a href="student-tryout.html">
+          <i class="bi bi-file-earmark-text"></i>
+          Tryout
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <button class="logout-button" id="logoutButton">
+          <i class="bi bi-box-arrow-left"></i>
+          Keluar
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+      <header class="topbar">
+        <div class="d-flex align-items-center gap-3">
+          <button class="mobile-menu-button" id="mobileMenuButton">
+            <i class="bi bi-list"></i>
+          </button>
+          <h4>Dashboard</h4>
+        </div>
+
+        <div class="student-profile">
+          <div class="student-avatar">
+            <i class="bi bi-person-fill"></i>
+          </div>
+
+          <div class="student-info">
+            <strong id="studentName">Memuat...</strong>
+            <span>Siswa RuangUTBK</span>
+          </div>
+        </div>
+      </header>
+
+      <div id="dashboardMessage" class="alert" role="alert"></div>
+
+      <!-- WELCOME -->
+      <section class="welcome-card">
+        <h2 id="welcomeTitle">Halo, selamat datang! 👋</h2>
+        <p>
+          Selamat datang di RuangUTBK. Yuk, mulai perjalanan persiapan UTBK-mu
+          dengan belajar secara terarah dan konsisten setiap hari.
+        </p>
+      </section>
+
+      <!-- STATISTIK BELAJAR -->
+      <section>
+        <div class="section-heading">
+          <div>
+            <h5>Ringkasan Belajarmu</h5>
+            <p>Pantau aktivitas belajarmu di RuangUTBK.</p>
+          </div>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-md-6 col-xl-3">
+            <div class="stat-card">
+              <div class="stat-icon">
+                <i class="bi bi-journal-text"></i>
+              </div>
+              <div class="stat-info">
+                <span>Materi Tersedia</span>
+                <h4 id="totalCourses">0</h4>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-xl-3">
+            <div class="stat-card">
+              <div class="stat-icon">
+                <i class="bi bi-bookmark-check"></i>
+              </div>
+              <div class="stat-info">
+                <span>Materi Diikuti</span>
+                <h4 id="totalEnrollments">0</h4>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-xl-3">
+            <div class="stat-card">
+              <div class="stat-icon">
+                <i class="bi bi-check-circle"></i>
+              </div>
+              <div class="stat-info">
+                <span>Materi Selesai</span>
+                <h4 id="completedCourses">0</h4>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-xl-3">
+            <div class="stat-card">
+              <div class="stat-icon">
+                <i class="bi bi-pencil-square"></i>
+              </div>
+              <div class="stat-info">
+                <span>Soal Dikerjakan</span>
+                <h4 id="questionAttempts">0</h4>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TARGET UTBK -->
+      <section class="dashboard-section">
+        <div class="section-heading">
+          <div>
+            <h5>Target UTBK-mu</h5>
+            <p>Tetapkan tujuan yang ingin kamu capai.</p>
+          </div>
+        </div>
+
+        <div class="content-card" id="targetSection">
+          <div id="targetSummary">
+            <div class="target-empty">
+              <i class="bi bi-bullseye me-2"></i>
+              Memuat target UTBK...
+            </div>
+          </div>
+
+          <div id="targetFormContainer" class="mt-3" style="display: none">
+            <form id="targetForm">
+              <div class="row g-3">
+                <div class="col-md-4">
+                  <label for="targetScore" class="form-label">
+                    Target Skor UTBK
+                  </label>
+                  <input
+                    type="number"
+                    class="form-control"
+                    id="targetScore"
+                    min="0"
+                    max="1000"
+                    placeholder="Contoh: 700"
+                  />
+                </div>
+
+                <div class="col-md-4">
+                  <label for="targetCampus" class="form-label">
+                    Universitas Tujuan
+                  </label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="targetCampus"
+                    placeholder="Contoh: Universitas Indonesia"
+                  />
+                </div>
+
+                <div class="col-md-4">
+                  <label for="targetProgram" class="form-label">
+                    Program Studi
+                  </label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="targetProgram"
+                    placeholder="Contoh: Teknik Informatika"
+                  />
+                </div>
+              </div>
+
+              <div class="d-flex gap-2 mt-3">
+                <button
+                  type="submit"
+                  class="primary-button"
+                  id="saveTargetButton"
+                >
+                  <i class="bi bi-check2-circle me-1"></i>
+                  Simpan Target
+                </button>
+
+                <button
+                  type="button"
+                  class="secondary-button"
+                  id="cancelTargetButton"
+                >
+                  Batal
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROGRES BELAJAR -->
+      <section class="dashboard-section">
+        <div class="section-heading">
+          <div>
+            <h5>Progres Belajar</h5>
+            <p>Lihat perkembangan belajarmu sejauh ini.</p>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <div class="row g-4">
+            <div class="col-md-6">
+              <div class="progress-label">
+                <span>Materi yang telah diselesaikan</span>
+                <strong id="lessonProgressText">0 materi</strong>
+              </div>
+
+              <div class="progress">
+                <div
+                  class="progress-bar"
+                  id="lessonProgressBar"
+                  role="progressbar"
+                  style="width: 0%"
+                  aria-valuenow="0"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                ></div>
+              </div>
+
+              <p
+                class="text-secondary small mt-2 mb-0"
+                id="lessonProgressDetail"
+              >
+                0 dari 0 materi selesai
+              </p>
+            </div>
+
+            <div class="col-md-6">
+              <div class="progress-label">
+                <span>Aktivitas mengerjakan soal</span>
+                <strong id="questionProgressText">0 soal</strong>
+              </div>
+
+              <div class="progress">
+                <div
+                  class="progress-bar"
+                  id="questionProgressBar"
+                  role="progressbar"
+                  style="width: 0%"
+                  aria-valuenow="0"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                ></div>
+              </div>
+
+              <p
+                class="text-secondary small mt-2 mb-0"
+                id="questionProgressDetail"
+              >
+                Jumlah soal yang telah dikerjakan
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- HASIL TRYOUT -->
+      <section class="dashboard-section">
+        <div class="section-heading">
+          <div>
+            <h5>Perkembangan Skor Tryout</h5>
+            <p>Bandingkan hasil tryout dengan target skor UTBK-mu.</p>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <div class="d-flex flex-wrap gap-4 mb-3">
+            <div>
+              <small class="text-secondary">Target Skor</small>
+              <h4 class="fw-bold mb-0" id="chartTargetScore">-</h4>
+            </div>
+
+            <div>
+              <small class="text-secondary">Tryout Terakhir</small>
+              <h4 class="fw-bold mb-0" id="latestTryoutScore">-</h4>
+            </div>
+          </div>
+
+          <div class="chart-container">
+            <canvas id="tryoutChart"></canvas>
+          </div>
+
+          <div
+            id="tryoutEmptyState"
+            class="empty-state mt-3"
+            style="display: none"
+          >
+            <i class="bi bi-bar-chart-line"></i>
+            <h6>Belum ada hasil tryout</h6>
+            <p>
+              Kerjakan tryout terlebih dahulu untuk melihat perkembangan skormu.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../assets/supabase.js"></script>
+    <script src="../assets/student-dashboard.js"></script>
+  </body>
+</html>
