@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Dashboard Admin | RuangUTBK</title>
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- BOOTSTRAP CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- BOOTSTRAP ICONS -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    />
+
+    <!-- CUSTOM CSS -->
+    <link rel="stylesheet" href="../assets/style.css" />
+  </head>
+
+  <body class="dashboard-body">
+    <div class="admin-layout">
+      <!-- ======================================
+             SIDEBAR
+        ======================================= -->
+
+      <aside class="admin-sidebar" id="adminSidebar">
+        <!-- Sidebar dibuat otomatis oleh admin-layout.js -->
+      </aside>
+
+      <!-- ======================================
+             MAIN CONTENT
+        ======================================= -->
+
+      <main class="admin-main">
+        <!-- TOPBAR -->
+
+        <header class="admin-topbar">
+          <div>
+            <h5>Dashboard</h5>
+            <p>Ringkasan aktivitas RuangUTBK</p>
+          </div>
+
+          <div class="admin-profile">
+            <div class="admin-avatar">
+              <i class="bi bi-person-fill"></i>
+            </div>
+
+            <div>
+              <strong>Administrator</strong>
+              <small>Admin RuangUTBK</small>
+            </div>
+          </div>
+        </header>
+
+        <!-- ======================================
+                 DASHBOARD CONTENT
+            ======================================= -->
+
+        <section class="dashboard-content">
+          <!-- WELCOME -->
+
+          <div class="dashboard-welcome">
+            <div>
+              <span>ADMINISTRATOR</span>
+
+              <h2>Selamat Datang di RuangUTBK!</h2>
+
+              <p>
+                Kelola aktivitas pembelajaran dan pantau perkembangan platform
+                dari satu tempat.
+              </p>
+            </div>
+
+            <i class="bi bi-mortarboard-fill"></i>
+          </div>
+
+          <!-- ======================================
+                     STATISTIK
+                ======================================= -->
+
+          <div class="dashboard-section-heading">
+            <h5>Ringkasan Data</h5>
+
+            <p>
+              Informasi data pembelajaran yang tersedia di platform RuangUTBK.
+            </p>
+          </div>
+
+          <div class="row g-3">
+            <!-- MATERI BELAJAR -->
+
+            <div class="col-sm-6 col-xl-3">
+              <div class="stat-card">
+                <div class="stat-icon purple">
+                  <i class="bi bi-book-half"></i>
+                </div>
+
+                <p>Materi Belajar</p>
+
+                <h3 id="totalCourses">-</h3>
+
+                <small>Materi aktif yang tersedia untuk siswa</small>
+              </div>
+            </div>
+
+            <!-- TOTAL PENGAJAR -->
+
+            <div class="col-sm-6 col-xl-3">
+              <div class="stat-card">
+                <div class="stat-icon blue">
+                  <i class="bi bi-people"></i>
+                </div>
+
+                <p>Total Pengajar</p>
+
+                <h3 id="totalInstructors">-</h3>
+
+                <small>Data pengajar terdaftar</small>
+              </div>
+            </div>
+
+            <!-- TOTAL SISWA -->
+
+            <div class="col-sm-6 col-xl-3">
+              <div class="stat-card">
+                <div class="stat-icon green">
+                  <i class="bi bi-mortarboard"></i>
+                </div>
+
+                <p>Total Siswa</p>
+
+                <h3 id="totalStudents">-</h3>
+
+                <small>Akun dengan role siswa</small>
+              </div>
+            </div>
+
+            <!-- SOAL LATIHAN -->
+
+            <div class="col-sm-6 col-xl-3">
+              <div class="stat-card">
+                <div class="stat-icon orange">
+                  <i class="bi bi-journal-check"></i>
+                </div>
+
+                <p>Soal Latihan</p>
+
+                <h3 id="totalQuestions">-</h3>
+
+                <small>Soal latihan aktif</small>
+              </div>
+            </div>
+          </div>
+
+          <!-- ======================================
+                     GRAFIK
+                ======================================= -->
+
+          <div class="dashboard-section-heading mt-5">
+            <h5>Statistik Pembelajaran</h5>
+
+            <p>Visualisasi jumlah data yang tersedia di platform RuangUTBK.</p>
+          </div>
+
+          <div class="dashboard-panel">
+            <div class="panel-heading">
+              <div>
+                <h6>Ringkasan Data Platform</h6>
+
+                <small>
+                  Jumlah materi, pengajar, siswa, dan soal latihan aktif
+                </small>
+              </div>
+            </div>
+
+            <div class="chart-container">
+              <canvas id="dashboardChart"></canvas>
+            </div>
+          </div>
+
+          <!-- ======================================
+                     AKSES CEPAT
+                ======================================= -->
+
+          <div class="dashboard-section-heading mt-5">
+            <h5>Akses Cepat</h5>
+
+            <p>Akses halaman pengelolaan data utama RuangUTBK.</p>
+          </div>
+
+          <div class="row g-3">
+            <!-- KELOLA MATERI -->
+
+            <div class="col-md-6">
+              <a href="manage-courses.html" class="quick-access-card">
+                <i class="bi bi-book-half"></i>
+
+                <div>
+                  <strong>Kelola Materi</strong>
+
+                  <small>
+                    Tambahkan, edit, dan kelola materi pembelajaran siswa.
+                  </small>
+                </div>
+
+                <i class="bi bi-arrow-right ms-auto"></i>
+              </a>
+            </div>
+
+            <!-- KELOLA PENGAJAR -->
+
+            <div class="col-md-6">
+              <a href="instructors.html" class="quick-access-card">
+                <i class="bi bi-people"></i>
+
+                <div>
+                  <strong>Kelola Pengajar</strong>
+
+                  <small> Tambahkan, edit, dan kelola data pengajar. </small>
+                </div>
+
+                <i class="bi bi-arrow-right ms-auto"></i>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- ======================================
+                 FOOTER
+            ======================================= -->
+
+        <footer class="admin-footer">
+          &copy; 2026 RuangUTBK. All Rights Reserved.
+        </footer>
+      </main>
+    </div>
+
+    <!-- ======================================
+         JAVASCRIPT
+    ======================================= -->
+
+    <!-- BOOTSTRAP JS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- CHART JS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- SUPABASE -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="../assets/supabase.js"></script>
+
+    <!-- ADMIN LAYOUT -->
+
+    <script src="../assets/admin-layout.js"></script>
+
+    <!-- DASHBOARD JS -->
+
+    <script src="../assets/dashboard.js"></script>
+  </body>
+</html>

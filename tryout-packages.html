@@ -1,0 +1,964 @@
+```html
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Paket Tryout | RuangUTBK</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    />
+
+    <link rel="stylesheet" href="../assets/style.css" />
+
+    <style>
+      .tryout-page {
+        padding-bottom: 35px;
+      }
+
+      .tryout-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 20px;
+        margin-bottom: 25px;
+      }
+
+      .tryout-eyebrow {
+        color: #64748b;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1.2px;
+      }
+
+      .tryout-heading h2 {
+        margin: 8px 0;
+        font-size: 25px;
+        font-weight: 700;
+        color: #172033;
+      }
+
+      .tryout-heading p {
+        color: #718096;
+        margin: 0;
+        font-size: 14px;
+      }
+
+      .tryout-summary {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        width: fit-content;
+        min-width: 210px;
+        padding: 18px 22px;
+        margin-bottom: 24px;
+        background: #fff;
+        border: 1px solid #edf0f5;
+        border-radius: 12px;
+        box-shadow: 0 3px 12px rgba(20, 35, 60, 0.04);
+      }
+
+      .tryout-summary-icon {
+        width: 46px;
+        height: 46px;
+        display: grid;
+        place-items: center;
+        border-radius: 12px;
+        background: #edf3ff;
+        color: #3569c8;
+        font-size: 21px;
+      }
+
+      .tryout-summary span {
+        color: #718096;
+        font-size: 13px;
+      }
+
+      .tryout-summary h3 {
+        margin: 3px 0 0;
+        font-size: 25px;
+        font-weight: 700;
+        color: #172033;
+      }
+
+      .tryout-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        margin-bottom: 18px;
+      }
+
+      .tryout-search {
+        position: relative;
+        width: min(100%, 420px);
+      }
+
+      .tryout-search i {
+        position: absolute;
+        left: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #94a3b8;
+      }
+
+      .tryout-search input {
+        width: 100%;
+        padding: 11px 14px 11px 40px;
+        border: 1px solid #e2e8f0;
+        border-radius: 9px;
+        outline: none;
+        font-size: 13px;
+      }
+
+      .tryout-search input:focus {
+        border-color: #7da4ed;
+        box-shadow: 0 0 0 3px rgba(59, 112, 205, 0.08);
+      }
+
+      .tryout-table-card {
+        background: #fff;
+        border: 1px solid #edf0f5;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 3px 12px rgba(20, 35, 60, 0.04);
+      }
+
+      .tryout-table {
+        margin: 0;
+        vertical-align: middle;
+        min-width: 850px;
+      }
+
+      .tryout-table thead th {
+        padding: 15px 16px;
+        background: #f8fafc;
+        color: #64748b;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+        border-bottom: 1px solid #edf0f5;
+        white-space: nowrap;
+      }
+
+      .tryout-table tbody td {
+        padding: 16px;
+        color: #475569;
+        font-size: 13px;
+        border-bottom: 1px solid #f0f2f5;
+      }
+
+      .tryout-table tbody tr:last-child td {
+        border-bottom: 0;
+      }
+
+      .package-title {
+        color: #172033;
+        font-weight: 600;
+        margin-bottom: 4px;
+      }
+
+      .package-subtitle {
+        color: #94a3b8;
+        font-size: 11px;
+      }
+
+      .package-status {
+        display: inline-block;
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 600;
+      }
+
+      .package-status.active {
+        background: #e8f7ef;
+        color: #16834b;
+      }
+
+      .package-status.inactive {
+        background: #f1f5f9;
+        color: #64748b;
+      }
+
+      .package-actions {
+        display: flex;
+        gap: 6px;
+        white-space: nowrap;
+      }
+
+      .package-actions .btn {
+        font-size: 12px;
+        padding: 6px 9px;
+      }
+
+      .tryout-loading,
+      .tryout-empty {
+        padding: 45px 15px;
+        text-align: center;
+        color: #94a3b8;
+      }
+
+      .tryout-loading p,
+      .tryout-empty p {
+        margin: 10px 0 0;
+        font-size: 13px;
+      }
+
+      .question-list {
+        max-height: 430px;
+        overflow-y: auto;
+        border: 1px solid #e9edf3;
+        border-radius: 9px;
+      }
+
+      .question-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 13px 15px;
+        border-bottom: 1px solid #edf0f5;
+      }
+
+      .question-item:last-child {
+        border-bottom: 0;
+      }
+
+      .question-item:hover {
+        background: #f8fafc;
+      }
+
+      .question-item input {
+        margin-top: 4px;
+        flex-shrink: 0;
+      }
+
+      .question-item-content {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .question-item strong {
+        display: block;
+        color: #334155;
+        font-size: 13px;
+        margin-bottom: 4px;
+      }
+
+      .question-item small {
+        display: block;
+        color: #94a3b8;
+        font-size: 11px;
+        margin-top: 3px;
+      }
+
+      .question-item-actions {
+        display: flex;
+        gap: 5px;
+      }
+
+      .question-filter {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+
+      .question-counter {
+        color: #64748b;
+        font-size: 13px;
+      }
+
+      .option-editor {
+        display: grid;
+        grid-template-columns: 45px 1fr;
+        gap: 10px;
+        align-items: center;
+        margin-bottom: 10px;
+      }
+
+      .option-label {
+        display: grid;
+        place-items: center;
+        height: 38px;
+        border-radius: 8px;
+        background: #edf3ff;
+        color: #3569c8;
+        font-weight: 700;
+      }
+
+      .correct-option {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 13px;
+        border: 1px solid #edf0f5;
+        border-radius: 8px;
+        margin-bottom: 8px;
+        background: #fff;
+      }
+
+      .correct-option label {
+        cursor: pointer;
+        font-size: 13px;
+        color: #475569;
+      }
+
+      @media (max-width: 768px) {
+        .tryout-heading {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .tryout-toolbar {
+          align-items: stretch;
+          flex-direction: column;
+        }
+
+        .tryout-search {
+          width: 100%;
+        }
+
+        .question-filter {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+
+  <body class="dashboard-body">
+    <div class="admin-layout">
+      <aside class="admin-sidebar" id="adminSidebar"></aside>
+
+      <main class="admin-main">
+        <header class="admin-topbar">
+          <div>
+            <h5>Paket Tryout</h5>
+            <p>Kelola paket simulasi UTBK RuangUTBK</p>
+          </div>
+
+          <div class="admin-profile">
+            <div class="admin-avatar">
+              <i class="bi bi-person-fill"></i>
+            </div>
+            <div>
+              <strong>Administrator</strong>
+              <small>Admin RuangUTBK</small>
+            </div>
+          </div>
+        </header>
+
+        <section class="dashboard-content tryout-page">
+          <div class="tryout-heading">
+            <div>
+              <span class="tryout-eyebrow">RUANGUTBK EXAM MANAGEMENT</span>
+              <h2>Kelola Paket Tryout</h2>
+              <p>Buat dan atur paket simulasi UTBK untuk siswa RuangUTBK.</p>
+            </div>
+
+            <button type="button" class="btn btn-primary" id="addTryoutBtn">
+              <i class="bi bi-plus-lg me-2"></i>
+              Tambah Paket
+            </button>
+          </div>
+
+          <div class="tryout-summary">
+            <div class="tryout-summary-icon">
+              <i class="bi bi-clipboard-check"></i>
+            </div>
+            <div>
+              <span>Total Paket Tryout</span>
+              <h3 id="tryoutCount">0</h3>
+            </div>
+          </div>
+
+          <div id="alertContainer"></div>
+
+          <div class="tryout-toolbar">
+            <div class="tryout-search">
+              <i class="bi bi-search"></i>
+              <input
+                type="search"
+                id="searchTryout"
+                placeholder="Cari nama paket tryout..."
+              />
+            </div>
+
+            <button
+              type="button"
+              class="btn btn-outline-secondary btn-sm"
+              id="refreshTryout"
+            >
+              <i class="bi bi-arrow-clockwise me-1"></i>
+              Muat Ulang
+            </button>
+          </div>
+
+          <div class="tryout-table-card">
+            <div class="table-responsive">
+              <table class="table tryout-table">
+                <thead>
+                  <tr>
+                    <th>No.</th>
+                    <th>Nama Paket</th>
+                    <th>Durasi</th>
+                    <th>Jumlah Soal</th>
+                    <th>Soal Terhubung</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+
+                <tbody id="tryoutTableBody">
+                  <tr>
+                    <td colspan="7">
+                      <div class="tryout-loading">
+                        <div
+                          class="spinner-border spinner-border-sm text-primary"
+                        ></div>
+                        <p>Memuat paket tryout...</p>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <footer class="admin-footer">
+          &copy; 2026 RuangUTBK. All Rights Reserved.
+        </footer>
+      </main>
+    </div>
+
+    <!-- ========================================= -->
+    <!-- MODAL TAMBAH / EDIT PAKET -->
+    <!-- ========================================= -->
+
+    <div class="modal fade" id="tryoutModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <form class="modal-content" id="tryoutForm">
+          <div class="modal-header">
+            <div>
+              <h5 class="modal-title" id="tryoutModalTitle">
+                Tambah Paket Tryout
+              </h5>
+              <p class="text-secondary small mb-0">
+                Lengkapi informasi paket tryout.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+
+          <div class="modal-body">
+            <input type="hidden" id="tryoutId" />
+
+            <div class="mb-3">
+              <label for="tryoutTitle" class="form-label">Nama Paket</label>
+              <input
+                type="text"
+                class="form-control"
+                id="tryoutTitle"
+                placeholder="Contoh: Simulasi UTBK-SNBT 2026 Paket 2"
+                required
+              />
+            </div>
+
+            <div class="mb-3">
+              <label for="tryoutSubject" class="form-label">
+                Keterangan Paket
+              </label>
+              <input
+                type="text"
+                class="form-control"
+                id="tryoutSubject"
+                value="UTBK-SNBT 2026"
+                required
+              />
+            </div>
+
+            <div class="mb-3">
+              <label for="tryoutDuration" class="form-label">
+                Durasi (Menit)
+              </label>
+              <input
+                type="number"
+                class="form-control"
+                id="tryoutDuration"
+                min="1"
+                max="600"
+                value="195"
+                required
+              />
+            </div>
+
+            <div class="mb-3">
+              <label for="tryoutTotalQuestions" class="form-label">
+                Target Jumlah Soal
+              </label>
+              <input
+                type="number"
+                class="form-control"
+                id="tryoutTotalQuestions"
+                min="1"
+                max="500"
+                value="160"
+                required
+              />
+              <small class="text-secondary">
+                Jumlah soal dapat disesuaikan dengan kebutuhan paket.
+              </small>
+            </div>
+
+            <div class="form-check form-switch">
+              <input
+                class="form-check-input"
+                type="checkbox"
+                id="tryoutActive"
+                checked
+              />
+              <label class="form-check-label" for="tryoutActive">
+                Aktifkan paket
+              </label>
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-light" data-bs-dismiss="modal">
+              Batal
+            </button>
+
+            <button type="submit" class="btn btn-primary" id="saveTryoutBtn">
+              Simpan Paket
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ========================================= -->
+    <!-- MODAL KELOLA SOAL DALAM PAKET -->
+    <!-- ========================================= -->
+
+    <div
+      class="modal fade"
+      id="questionsModal"
+      tabindex="-1"
+      aria-hidden="true"
+    >
+      <div
+        class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable"
+      >
+        <div class="modal-content">
+          <div class="modal-header">
+            <div>
+              <h5 class="modal-title">Kelola Soal Paket</h5>
+              <p class="text-secondary small mb-0" id="questionsPackageName">
+                Pilih soal untuk paket ini.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+
+          <div class="modal-body">
+            <div
+              class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3"
+            >
+              <span class="question-counter">
+                Soal dipilih:
+                <strong id="selectedQuestionCount">0</strong>
+              </span>
+
+              <span class="question-counter">
+                Target paket:
+                <strong id="targetQuestionCount">0</strong> soal
+              </span>
+
+              <button
+                type="button"
+                class="btn btn-primary btn-sm"
+                id="addQuestionBtn"
+              >
+                <i class="bi bi-plus-lg me-1"></i>
+                Tambah Soal Baru
+              </button>
+            </div>
+
+            <div class="question-filter">
+              <input
+                type="search"
+                class="form-control"
+                id="searchQuestion"
+                placeholder="Cari judul atau isi soal..."
+              />
+
+              <select
+                class="form-select"
+                id="filterQuestionSubject"
+                style="max-width: 260px"
+              >
+                <option value="">Semua subtes</option>
+              </select>
+            </div>
+
+            <div class="question-list" id="questionList">
+              <div class="tryout-loading">
+                <div
+                  class="spinner-border spinner-border-sm text-primary"
+                ></div>
+                <p>Memuat bank soal tryout...</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-light" data-bs-dismiss="modal">
+              Tutup
+            </button>
+
+            <button type="button" class="btn btn-primary" id="saveQuestionsBtn">
+              Simpan Soal Paket
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================= -->
+    <!-- MODAL TAMBAH / EDIT SOAL TRYOUT -->
+    <!-- ========================================= -->
+
+    <div class="modal fade" id="questionModal" tabindex="-1" aria-hidden="true">
+      <div
+        class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable"
+      >
+        <form class="modal-content" id="questionForm">
+          <div class="modal-header">
+            <div>
+              <h5 class="modal-title" id="questionModalTitle">
+                Tambah Soal Tryout
+              </h5>
+              <p class="text-secondary small mb-0">
+                Buat soal khusus untuk paket tryout.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+
+          <div class="modal-body">
+            <input type="hidden" id="questionId" />
+
+            <div class="mb-3">
+              <label for="questionTitle" class="form-label">
+                Judul / Nomor Soal
+              </label>
+              <input
+                type="text"
+                class="form-control"
+                id="questionTitle"
+                placeholder="Contoh: Soal Penalaran Umum 01"
+                required
+              />
+            </div>
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label for="questionSubject" class="form-label"> Subtes </label>
+
+                <select class="form-select" id="questionSubject" required>
+                  <option value="">Pilih subtes</option>
+                  <option value="Penalaran Umum">Penalaran Umum</option>
+                  <option value="Pengetahuan dan Pemahaman Umum">
+                    Pengetahuan dan Pemahaman Umum
+                  </option>
+                  <option value="Pemahaman Bacaan dan Menulis">
+                    Pemahaman Bacaan dan Menulis
+                  </option>
+                  <option value="Pengetahuan Kuantitatif">
+                    Pengetahuan Kuantitatif
+                  </option>
+                  <option value="Literasi Bahasa Indonesia">
+                    Literasi Bahasa Indonesia
+                  </option>
+                  <option value="Literasi Bahasa Inggris">
+                    Literasi Bahasa Inggris
+                  </option>
+                  <option value="Penalaran Matematika">
+                    Penalaran Matematika
+                  </option>
+                </select>
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label for="questionDifficulty" class="form-label">
+                  Tingkat Kesulitan
+                </label>
+
+                <select class="form-select" id="questionDifficulty">
+                  <option value="easy">Mudah</option>
+                  <option value="medium" selected>Sedang</option>
+                  <option value="hard">Sulit</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label for="questionText" class="form-label">
+                Isi Pertanyaan
+              </label>
+
+              <textarea
+                class="form-control"
+                id="questionText"
+                rows="5"
+                placeholder="Tuliskan pertanyaan di sini..."
+                required
+              ></textarea>
+            </div>
+
+            <hr />
+
+            <h6 class="fw-bold mb-3">Pilihan Jawaban</h6>
+
+            <div class="option-editor">
+              <span class="option-label">A</span>
+              <input
+                type="text"
+                class="form-control"
+                id="optionA"
+                placeholder="Pilihan jawaban A"
+                required
+              />
+            </div>
+
+            <div class="option-editor">
+              <span class="option-label">B</span>
+              <input
+                type="text"
+                class="form-control"
+                id="optionB"
+                placeholder="Pilihan jawaban B"
+                required
+              />
+            </div>
+
+            <div class="option-editor">
+              <span class="option-label">C</span>
+              <input
+                type="text"
+                class="form-control"
+                id="optionC"
+                placeholder="Pilihan jawaban C"
+                required
+              />
+            </div>
+
+            <div class="option-editor">
+              <span class="option-label">D</span>
+              <input
+                type="text"
+                class="form-control"
+                id="optionD"
+                placeholder="Pilihan jawaban D"
+                required
+              />
+            </div>
+
+            <div class="option-editor">
+              <span class="option-label">E</span>
+              <input
+                type="text"
+                class="form-control"
+                id="optionE"
+                placeholder="Pilihan jawaban E"
+                required
+              />
+            </div>
+
+            <hr />
+
+            <h6 class="fw-bold mb-3">Kunci Jawaban</h6>
+
+            <div class="row">
+              <div class="col-md-6">
+                <div class="correct-option">
+                  <input
+                    class="form-check-input"
+                    type="radio"
+                    name="correctOption"
+                    id="correctA"
+                    value="A"
+                    checked
+                  />
+                  <label for="correctA">A</label>
+                </div>
+
+                <div class="correct-option">
+                  <input
+                    class="form-check-input"
+                    type="radio"
+                    name="correctOption"
+                    id="correctB"
+                    value="B"
+                  />
+                  <label for="correctB">B</label>
+                </div>
+
+                <div class="correct-option">
+                  <input
+                    class="form-check-input"
+                    type="radio"
+                    name="correctOption"
+                    id="correctC"
+                    value="C"
+                  />
+                  <label for="correctC">C</label>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="correct-option">
+                  <input
+                    class="form-check-input"
+                    type="radio"
+                    name="correctOption"
+                    id="correctD"
+                    value="D"
+                  />
+                  <label for="correctD">D</label>
+                </div>
+
+                <div class="correct-option">
+                  <input
+                    class="form-check-input"
+                    type="radio"
+                    name="correctOption"
+                    id="correctE"
+                    value="E"
+                  />
+                  <label for="correctE">E</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-3">
+              <label for="questionExplanation" class="form-label">
+                Pembahasan (Opsional)
+              </label>
+
+              <textarea
+                class="form-control"
+                id="questionExplanation"
+                rows="3"
+                placeholder="Tuliskan pembahasan jawaban..."
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-light" data-bs-dismiss="modal">
+              Batal
+            </button>
+
+            <button type="submit" class="btn btn-primary" id="saveQuestionBtn">
+              Simpan Soal
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ========================================= -->
+    <!-- MODAL HAPUS PAKET -->
+    <!-- ========================================= -->
+
+    <div
+      class="modal fade"
+      id="deleteTryoutModal"
+      tabindex="-1"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Hapus Paket Tryout</h5>
+
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+
+          <div class="modal-body">
+            Apakah kamu yakin ingin menghapus paket ini?
+
+            <p class="text-secondary small mt-2 mb-0">
+              Paket yang sudah memiliki riwayat pengerjaan siswa tidak dapat
+              dihapus.
+            </p>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-light" data-bs-dismiss="modal">
+              Batal
+            </button>
+
+            <button
+              type="button"
+              class="btn btn-danger"
+              id="confirmDeleteTryoutBtn"
+            >
+              Ya, Hapus
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================= -->
+    <!-- JAVASCRIPT -->
+    <!-- ========================================= -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="../assets/supabase.js"></script>
+    <script src="../assets/admin-layout.js"></script>
+    <script src="../assets/tryout-packages.js"></script>
+  </body>
+</html>
+```

@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>RuangUTBK — Persiapan UTBK Lebih Terarah</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    />
+
+    <!-- CSS Utama -->
+    <link rel="stylesheet" href="assets/style.css" />
+
+    <!-- CSS KHUSUS PENGAJAR -->
+    <style>
+      .instructors-section {
+        padding: 85px 0;
+        background: #f8fafc;
+        scroll-margin-top: 140px;
+      }
+
+      .instructors-header {
+        max-width: 760px;
+        margin: 0 auto 42px;
+      }
+
+      .instructors-header h2 {
+        margin: 12px 0;
+        font-weight: 700;
+      }
+
+      .instructors-header p {
+        color: #64748b;
+        margin-bottom: 0;
+      }
+
+      .home-instructor-card {
+        height: 100%;
+        overflow: hidden;
+        border: 1px solid #e8edf3;
+        border-radius: 16px;
+        background: #fff;
+        box-shadow: 0 5px 20px rgba(15, 23, 42, 0.05);
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+
+      .home-instructor-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 28px rgba(15, 23, 42, 0.09);
+      }
+
+      .home-instructor-photo {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+        object-position: center 25%;
+        display: block;
+        background: #eef2f7;
+      }
+
+      .home-instructor-placeholder {
+        width: 100%;
+        height: 220px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #edf2f8;
+        color: #94a3b8;
+        font-size: 3.5rem;
+      }
+
+      .home-instructor-body {
+        padding: 22px;
+      }
+
+      .home-instructor-subject {
+        display: inline-block;
+        padding: 5px 11px;
+        margin-bottom: 12px;
+        border-radius: 20px;
+        background: #eef4ff;
+        color: #315da8;
+        font-size: 0.78rem;
+        font-weight: 600;
+      }
+
+      .home-instructor-body h5 {
+        margin-bottom: 8px;
+        font-weight: 700;
+        color: #1e293b;
+      }
+
+      .home-instructor-education,
+      .home-instructor-experience {
+        color: #64748b;
+        font-size: 0.9rem;
+        margin-bottom: 7px;
+      }
+
+      .home-instructor-description {
+        color: #64748b;
+        font-size: 0.88rem;
+        line-height: 1.6;
+        margin: 12px 0 0;
+      }
+
+      .instructor-loading,
+      .instructor-empty,
+      .instructor-error {
+        padding: 28px 16px;
+        color: #64748b;
+      }
+
+      /* KEUNGGULAN PENGAJAR */
+      .instructor-benefits-section {
+        padding: 85px 0;
+        background: #ffffff;
+      }
+
+      .instructor-benefits-section .section-heading {
+        max-width: 720px;
+        margin: 0 auto 45px;
+      }
+
+      .instructor-benefits-section .section-heading h2 {
+        font-weight: 700;
+        margin: 12px 0;
+        color: #1e293b;
+      }
+
+      .instructor-benefits-section .section-heading p {
+        color: #64748b;
+        line-height: 1.7;
+      }
+
+      .instructor-benefit-card {
+        height: 100%;
+        padding: 30px 25px;
+        border: 1px solid #e8edf3;
+        border-radius: 16px;
+        background: #ffffff;
+        transition: all 0.25s ease;
+      }
+
+      .instructor-benefit-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+        border-color: #d5e2f5;
+      }
+
+      .instructor-benefit-icon {
+        width: 58px;
+        height: 58px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 22px;
+        border-radius: 14px;
+        background: #eef4ff;
+        color: #315da8;
+        font-size: 1.7rem;
+      }
+
+      .instructor-benefit-card h5 {
+        font-weight: 700;
+        color: #1e293b;
+        margin-bottom: 12px;
+      }
+
+      .instructor-benefit-card p {
+        color: #64748b;
+        font-size: 0.92rem;
+        line-height: 1.7;
+        margin-bottom: 0;
+      }
+
+      @media (max-width: 767.98px) {
+        .instructors-section,
+        .instructor-benefits-section {
+          padding: 60px 0;
+        }
+
+        .home-instructor-photo,
+        .home-instructor-placeholder {
+          height: 190px;
+        }
+
+        .instructor-benefit-card {
+          padding: 25px 22px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <i class="bi bi-mortarboard-fill"></i>
+          Ruang<span>UTBK</span>
+        </a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarMenu"
+          aria-controls="navbarMenu"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarMenu">
+          <ul class="navbar-nav ms-auto align-items-lg-center">
+            <li class="nav-item">
+              <a class="nav-link active" href="#beranda">Beranda</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="#tentang">Tentang</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="#fitur">Fitur</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="#pengajar">Pengajar</a>
+            </li>
+          </ul>
+
+          <!-- AKSES SISWA -->
+          <div class="navbar-actions ms-lg-4">
+            <a href="pages/student-login.html" class="btn btn-login"> Masuk </a>
+
+            <a href="pages/register.html" class="btn btn-register"> Daftar </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero-section" id="beranda">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-6 hero-content">
+            <span class="hero-label"> PLATFORM PEMBELAJARAN UTBK-SNBT </span>
+
+            <h1>
+              Tembus PTN Impian Lewat
+              <span>Persiapan UTBK</span>
+              yang Terarah.
+            </h1>
+
+            <p>
+              Platform pembelajaran terpadu untuk membantu kamu mempersiapkan
+              UTBK melalui materi terstruktur, latihan soal, simulasi tryout,
+              dan pemantauan perkembangan belajar.
+            </p>
+
+            <div class="hero-buttons">
+              <a href="pages/register.html" class="btn btn-primary-custom">
+                Daftar sebagai Siswa
+                <i class="bi bi-arrow-right"></i>
+              </a>
+
+              <a href="pages/student-login.html" class="btn btn-outline-custom">
+                Masuk sebagai Siswa
+              </a>
+            </div>
+
+            <div class="hero-note">
+              <i class="bi bi-check-circle-fill"></i>
+              Belajar lebih terarah, persiapan lebih maksimal.
+            </div>
+          </div>
+
+          <div class="col-lg-6 hero-image">
+            <img
+              src="assets/banner.png"
+              alt="Ilustrasi pembelajaran RuangUTBK"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TENTANG PLATFORM -->
+    <section class="about-section" id="tentang">
+      <div class="container">
+        <div class="about-header text-center">
+          <span class="section-label">TENTANG RUANGUTBK</span>
+
+          <h2>Persiapan UTBK Lebih Terarah dalam Satu Platform</h2>
+
+          <p>
+            Belajar mandiri sering kali membuat bingung harus mulai dari mana.
+            RuangUTBK hadir untuk menyusun ulang proses belajarmu menjadi lebih
+            terstruktur. Kamu bisa mengakses ringkasan materi, berlatih soal
+            UTBK-SNBT, hingga memantau perkembangan hasil belajar dalam satu
+            sistem terpadu.
+          </p>
+        </div>
+
+        <div class="about-content">
+          <h3>Kenapa Belajar di RuangUTBK?</h3>
+
+          <div class="row g-4">
+            <div class="col-md-4">
+              <div class="about-feature-card">
+                <div class="about-icon">
+                  <i class="bi bi-book-half"></i>
+                </div>
+
+                <h5>Materi Terstruktur</h5>
+
+                <p>
+                  Ringkasan konsep dasar yang disusun secara sistematis sesuai
+                  materi UTBK-SNBT.
+                </p>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="about-feature-card">
+                <div class="about-icon">
+                  <i class="bi bi-journal-check"></i>
+                </div>
+
+                <h5>Latihan Soal & Pembahasan</h5>
+
+                <p>
+                  Kumpulan soal latihan yang dilengkapi pembahasan untuk
+                  membantu memahami setiap materi.
+                </p>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="about-feature-card">
+                <div class="about-icon">
+                  <i class="bi bi-graph-up-arrow"></i>
+                </div>
+
+                <h5>Evaluasi Berbasis Data</h5>
+
+                <p>
+                  Pantau hasil latihan dan tryout untuk mengetahui perkembangan
+                  serta bagian yang perlu ditingkatkan.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-cta text-center">
+          <h3>Siap Memulai Persiapan UTBK-mu?</h3>
+
+          <p>Bangun kebiasaan belajar yang lebih terarah bersama RuangUTBK.</p>
+
+          <a href="pages/register.html" class="btn btn-primary-custom">
+            Mulai Belajar Gratis Sekarang
+            <i class="bi bi-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FITUR PLATFORM -->
+    <section class="features-section" id="fitur">
+      <div class="container">
+        <div class="section-heading text-center">
+          <span class="section-label">FITUR PLATFORM</span>
+
+          <h2>Semua Kebutuhan Belajarmu Ada di Sini</h2>
+
+          <p>Fitur yang dirancang untuk mendukung persiapan UTBK.</p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-3">
+            <div class="feature-card">
+              <i class="bi bi-book-half"></i>
+
+              <h5>Materi Belajar</h5>
+
+              <p>
+                Pelajari materi UTBK secara terstruktur sesuai kelompok subtes.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <div class="feature-card">
+              <i class="bi bi-journal-check"></i>
+
+              <h5>Latihan Soal</h5>
+
+              <p>Asah kemampuan melalui kumpulan soal dan pembahasan.</p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <div class="feature-card">
+              <i class="bi bi-stopwatch"></i>
+
+              <h5>Simulasi Tryout</h5>
+
+              <p>Rasakan pengalaman mengerjakan ujian dengan batas waktu.</p>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <div class="feature-card">
+              <i class="bi bi-graph-up-arrow"></i>
+
+              <h5>Progres Belajar</h5>
+
+              <p>Pantau perkembangan nilai dan evaluasi hasil latihanmu.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PENGAJAR RUANGUTBK -->
+    <section class="instructors-section" id="pengajar">
+      <div class="container">
+        <div class="instructors-header text-center">
+          <span class="section-label">PENGAJAR RUANGUTBK</span>
+
+          <h2>Belajar Bersama Pengajar Terbaik</h2>
+
+          <p>
+            Dapatkan pengalaman belajar yang lebih terarah bersama pengajar
+            dengan latar belakang pendidikan, keahlian, dan pengalaman di
+            bidangnya.
+          </p>
+        </div>
+
+        <div class="row g-4" id="homeInstructorGrid">
+          <div class="col-12">
+            <div class="instructor-loading text-center">
+              <span
+                class="spinner-border spinner-border-sm me-2"
+                role="status"
+                aria-hidden="true"
+              ></span>
+              Memuat profil pengajar...
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="text-center mt-4"
+          id="homeInstructorMessage"
+          aria-live="polite"
+        ></div>
+      </div>
+    </section>
+
+    <!-- KEUNGGULAN PENGAJAR -->
+    <section class="instructor-benefits-section">
+      <div class="container">
+        <div class="section-heading text-center">
+          <span class="section-label">KEUNGGULAN PENGAJAR</span>
+
+          <h2>Belajar dengan Bimbingan yang Lebih Terarah</h2>
+
+          <p>
+            Dapatkan pengalaman belajar yang mendukung persiapan UTBK-SNBT
+            melalui pengajar dengan bidang keahlian yang jelas.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="instructor-benefit-card">
+              <div class="instructor-benefit-icon">
+                <i class="bi bi-mortarboard-fill"></i>
+              </div>
+
+              <h5>Latar Belakang Pendidikan</h5>
+
+              <p>
+                Kenali latar belakang pendidikan dan bidang akademik pengajar
+                sebagai informasi pendukung dalam memilih sumber belajar.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="instructor-benefit-card">
+              <div class="instructor-benefit-icon">
+                <i class="bi bi-person-video3"></i>
+              </div>
+
+              <h5>Pengalaman Mengajar</h5>
+
+              <p>
+                Pelajari materi bersama pengajar yang memiliki pengalaman dan
+                kompetensi sesuai informasi profil masing-masing.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="instructor-benefit-card">
+              <div class="instructor-benefit-icon">
+                <i class="bi bi-lightbulb-fill"></i>
+              </div>
+
+              <h5>Fokus Bidang Keahlian</h5>
+
+              <p>
+                Temukan pengajar berdasarkan bidang atau subtes yang mereka
+                kuasai untuk membantu proses persiapan UTBK.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="container text-center">
+        <a class="footer-brand" href="index.html"> Ruang<span>UTBK</span> </a>
+
+        <p>Platform pembelajaran untuk persiapan UTBK-SNBT.</p>
+
+        <small>&copy; 2026 RuangUTBK. All Rights Reserved.</small>
+
+        <div class="admin-access">
+          <span>Pengelola Platform?</span>
+          <a href="pages/login.html">Login Admin</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- BOOTSTRAP JAVASCRIPT -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- SUPABASE -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="assets/supabase.js"></script>
+
+    <!-- JAVASCRIPT UTAMA -->
+    <script src="assets/script.js"></script>
+
+    <!-- PENGAJAR HALAMAN UTAMA -->
+    <script>
+      document.addEventListener("DOMContentLoaded", async () => {
+        const instructorGrid = document.getElementById("homeInstructorGrid");
+
+        if (!instructorGrid) return;
+
+        function escapeHTML(value) {
+          return String(value ?? "").replace(/[&<>"']/g, (char) => {
+            const entities = {
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#039;",
+            };
+
+            return entities[char];
+          });
+        }
+
+        function safePhotoUrl(value) {
+          if (!value) return "";
+
+          try {
+            const url = new URL(value);
+
+            if (url.protocol === "https:" || url.protocol === "http:") {
+              return url.href;
+            }
+
+            return "";
+          } catch {
+            return "";
+          }
+        }
+
+        function renderInstructor(instructor) {
+          const name = escapeHTML(instructor.name || "Nama Pengajar");
+          const subject = escapeHTML(instructor.subject || "Bidang Keahlian");
+
+          const education = [
+            instructor.degree,
+            instructor.major,
+            instructor.university,
+          ]
+            .filter(Boolean)
+            .map(escapeHTML)
+            .join(" • ");
+
+          const experience = escapeHTML(instructor.experience || "");
+          const description = escapeHTML(instructor.description || "");
+          const photo = safePhotoUrl(instructor.photo_url);
+
+          const photoHTML = photo
+            ? `
+              <img
+                src="${escapeHTML(photo)}"
+                alt="Foto ${name}"
+                class="home-instructor-photo"
+                loading="lazy"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div
+                class="home-instructor-placeholder"
+                style="display:none;"
+              >
+                <i class="bi bi-person-circle"></i>
+              </div>
+            `
+            : `
+              <div class="home-instructor-placeholder">
+                <i class="bi bi-person-circle"></i>
+              </div>
+            `;
+
+          return `
+            <div class="col-md-6 col-lg-4">
+              <div class="home-instructor-card">
+                ${photoHTML}
+
+                <div class="home-instructor-body">
+                  <span class="home-instructor-subject">
+                    ${subject}
+                  </span>
+
+                  <h5>${name}</h5>
+
+                  ${
+                    education
+                      ? `
+                        <div class="home-instructor-education">
+                          <i class="bi bi-mortarboard me-1"></i>
+                          ${education}
+                        </div>
+                      `
+                      : ""
+                  }
+
+                  ${
+                    experience
+                      ? `
+                        <div class="home-instructor-experience">
+                          <i class="bi bi-briefcase me-1"></i>
+                          ${experience}
+                        </div>
+                      `
+                      : ""
+                  }
+
+                  ${
+                    description
+                      ? `
+                        <p class="home-instructor-description">
+                          ${description}
+                        </p>
+                      `
+                      : ""
+                  }
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        try {
+          if (typeof supabaseClient === "undefined") {
+            throw new Error("Supabase client tidak ditemukan.");
+          }
+
+          const { data, error } = await supabaseClient
+            .from("instructors")
+            .select(
+              `
+              id,
+              name,
+              photo_url,
+              university,
+              major,
+              degree,
+              subject,
+              experience,
+              description,
+              created_at
+            `,
+            )
+            .order("created_at", { ascending: false });
+
+          if (error) throw error;
+
+          if (!data || data.length === 0) {
+            instructorGrid.innerHTML = `
+              <div class="col-12">
+                <div class="instructor-empty text-center">
+                  <i class="bi bi-people fs-1 d-block mb-3"></i>
+                  <h5>Profil Pengajar Belum Tersedia</h5>
+                  <p>Profil pengajar akan ditampilkan di sini.</p>
+                </div>
+              </div>
+            `;
+
+            return;
+          }
+
+          instructorGrid.innerHTML = data.map(renderInstructor).join("");
+
+          console.log(
+            `${data.length} pengajar berhasil dimuat di halaman utama.`,
+          );
+        } catch (error) {
+          console.error("Gagal memuat pengajar:", error);
+
+          instructorGrid.innerHTML = `
+            <div class="col-12">
+              <div class="instructor-error text-center">
+                <i class="bi bi-exclamation-circle fs-1 d-block mb-3"></i>
+                <h5>Pengajar Belum Dapat Ditampilkan</h5>
+                <p>
+                  Terjadi kendala saat mengambil data pengajar.
+                  Silakan coba beberapa saat lagi.
+                </p>
+              </div>
+            </div>
+          `;
+        }
+      });
+    </script>
+  </body>
+</html>
