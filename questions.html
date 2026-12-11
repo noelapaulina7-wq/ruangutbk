@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Bank Soal | RuangUTBK</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="../assets/style.css" />
+  </head>
+
+  <body class="dashboard-body">
+    <div class="admin-layout">
+      <!-- SIDEBAR ADMIN -->
+      <div id="adminSidebar"></div>
+
+      <!-- MAIN CONTENT -->
+      <main class="admin-main">
+        <!-- TOPBAR -->
+        <div id="adminTopbar"></div>
+
+        <div class="dashboard-content">
+          <!-- PAGE HEADER -->
+          <div
+            class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4"
+          >
+            <div>
+              <h4 class="fw-bold mb-1">Bank Soal</h4>
+              <p class="text-muted mb-0">
+                Kelola dan siapkan kumpulan soal UTBK-SNBT untuk paket tryout.
+              </p>
+            </div>
+
+            <button class="btn btn-primary" onclick="openAddQuestionModal()">
+              <i class="bi bi-plus-lg me-2"></i>
+              Tambah Soal
+            </button>
+          </div>
+
+          <!-- STATISTIK -->
+          <div class="row g-3 mb-4">
+            <div class="col-md-4">
+              <div class="dashboard-panel h-100">
+                <div class="d-flex align-items-center gap-3">
+                  <div
+                    class="rounded-3 d-flex align-items-center justify-content-center"
+                    style="
+                      width: 48px;
+                      height: 48px;
+                      background: #eeedff;
+                      color: #5146c7;
+                    "
+                  >
+                    <i class="bi bi-journal-text fs-4"></i>
+                  </div>
+
+                  <div>
+                    <p class="text-muted small mb-1">Total Soal</p>
+                    <h4 class="fw-bold mb-0" id="totalQuestions">0</h4>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="dashboard-panel h-100">
+                <div class="d-flex align-items-center gap-3">
+                  <div
+                    class="rounded-3 d-flex align-items-center justify-content-center"
+                    style="
+                      width: 48px;
+                      height: 48px;
+                      background: #e8f3ff;
+                      color: #3478c5;
+                    "
+                  >
+                    <i class="bi bi-grid fs-4"></i>
+                  </div>
+
+                  <div>
+                    <p class="text-muted small mb-1">Subtes Tersedia</p>
+                    <h4 class="fw-bold mb-0" id="totalSubjects">0</h4>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="dashboard-panel h-100">
+                <div class="d-flex align-items-center gap-3">
+                  <div
+                    class="rounded-3 d-flex align-items-center justify-content-center"
+                    style="
+                      width: 48px;
+                      height: 48px;
+                      background: #e9f7ef;
+                      color: #26965c;
+                    "
+                  >
+                    <i class="bi bi-list-check fs-4"></i>
+                  </div>
+
+                  <div>
+                    <p class="text-muted small mb-1">Soal Ditampilkan</p>
+                    <h4 class="fw-bold mb-0" id="displayedQuestions">0</h4>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- DAFTAR SOAL -->
+          <div class="dashboard-panel">
+            <div
+              class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4"
+            >
+              <div>
+                <h5 class="fw-bold mb-1">Daftar Bank Soal</h5>
+                <p class="text-muted small mb-0">
+                  Seluruh soal yang tersimpan dan dapat digunakan dalam paket
+                  tryout.
+                </p>
+              </div>
+            </div>
+
+            <!-- FILTER -->
+            <div class="row g-3 mb-4">
+              <div class="col-lg-5">
+                <label
+                  for="searchQuestion"
+                  class="form-label small fw-semibold"
+                >
+                  Cari Soal
+                </label>
+
+                <div class="input-group">
+                  <span class="input-group-text bg-white">
+                    <i class="bi bi-search text-muted"></i>
+                  </span>
+
+                  <input
+                    type="text"
+                    id="searchQuestion"
+                    class="form-control"
+                    placeholder="Cari judul atau isi pertanyaan..."
+                  />
+                </div>
+              </div>
+
+              <div class="col-lg-4">
+                <label for="filterSubject" class="form-label small fw-semibold">
+                  Subtes
+                </label>
+
+                <select id="filterSubject" class="form-select">
+                  <option value="">Semua Subtes</option>
+                  <option value="Penalaran Umum">Penalaran Umum</option>
+                  <option value="Pengetahuan dan Pemahaman Umum">
+                    Pengetahuan dan Pemahaman Umum
+                  </option>
+                  <option value="Pemahaman Bacaan dan Menulis">
+                    Pemahaman Bacaan dan Menulis
+                  </option>
+                  <option value="Pengetahuan Kuantitatif">
+                    Pengetahuan Kuantitatif
+                  </option>
+                  <option value="Literasi dalam Bahasa Indonesia">
+                    Literasi dalam Bahasa Indonesia
+                  </option>
+                  <option value="Literasi dalam Bahasa Inggris">
+                    Literasi dalam Bahasa Inggris
+                  </option>
+                  <option value="Penalaran Matematika">
+                    Penalaran Matematika
+                  </option>
+                </select>
+              </div>
+
+              <div class="col-lg-3">
+                <label
+                  for="filterDifficulty"
+                  class="form-label small fw-semibold"
+                >
+                  Kesulitan
+                </label>
+
+                <select id="filterDifficulty" class="form-select">
+                  <option value="">Semua Tingkat</option>
+                  <option value="easy">Mudah</option>
+                  <option value="medium">Sedang</option>
+                  <option value="hard">Sulit</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- TABEL -->
+            <div class="table-responsive">
+              <table class="table align-middle">
+                <thead>
+                  <tr>
+                    <th style="width: 60px">No.</th>
+                    <th>Judul Soal</th>
+                    <th>Subtes</th>
+                    <th>Kesulitan</th>
+                    <th style="width: 150px">Aksi</th>
+                  </tr>
+                </thead>
+
+                <tbody id="questionTableBody">
+                  <tr>
+                    <td colspan="5" class="text-center text-muted py-5">
+                      <div class="spinner-border spinner-border-sm me-2"></div>
+                      Memuat data soal...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="admin-footer text-center mt-4">
+            <p class="text-muted small mb-0">
+              © 2026 RuangUTBK. All rights reserved.
+            </p>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- MODAL TAMBAH / EDIT SOAL -->
+    <div class="modal fade" id="questionModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content border-0 rounded-4">
+          <div class="modal-header px-4 py-3">
+            <div>
+              <h5 class="modal-title fw-bold" id="questionModalTitle">
+                Tambah Soal
+              </h5>
+              <p class="text-muted small mb-0">
+                Lengkapi informasi pertanyaan dan kunci jawaban.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+
+          <div class="modal-body p-4">
+            <form id="questionForm">
+              <input type="hidden" id="questionId" />
+
+              <h6 class="fw-bold mb-3">Informasi Soal</h6>
+
+              <div class="mb-3">
+                <label for="questionTitle" class="form-label">
+                  Judul Soal
+                </label>
+
+                <input
+                  type="text"
+                  id="questionTitle"
+                  class="form-control"
+                  placeholder="Contoh: Penalaran Deduktif - Nomor 1"
+                  required
+                />
+              </div>
+
+              <div class="row">
+                <div class="col-md-7 mb-3">
+                  <label for="questionSubject" class="form-label">
+                    Subtes
+                  </label>
+
+                  <select id="questionSubject" class="form-select" required>
+                    <option value="">Pilih Subtes</option>
+                    <option value="Penalaran Umum">Penalaran Umum</option>
+                    <option value="Pengetahuan dan Pemahaman Umum">
+                      Pengetahuan dan Pemahaman Umum
+                    </option>
+                    <option value="Pemahaman Bacaan dan Menulis">
+                      Pemahaman Bacaan dan Menulis
+                    </option>
+                    <option value="Pengetahuan Kuantitatif">
+                      Pengetahuan Kuantitatif
+                    </option>
+                    <option value="Literasi dalam Bahasa Indonesia">
+                      Literasi dalam Bahasa Indonesia
+                    </option>
+                    <option value="Literasi dalam Bahasa Inggris">
+                      Literasi dalam Bahasa Inggris
+                    </option>
+                    <option value="Penalaran Matematika">
+                      Penalaran Matematika
+                    </option>
+                  </select>
+                </div>
+
+                <div class="col-md-5 mb-3">
+                  <label for="questionDifficulty" class="form-label">
+                    Tingkat Kesulitan
+                  </label>
+
+                  <select id="questionDifficulty" class="form-select" required>
+                    <option value="easy">Mudah</option>
+                    <option value="medium" selected>Sedang</option>
+                    <option value="hard">Sulit</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="mb-4">
+                <label for="questionText" class="form-label">
+                  Pertanyaan
+                </label>
+
+                <textarea
+                  id="questionText"
+                  class="form-control"
+                  rows="5"
+                  placeholder="Tuliskan pertanyaan di sini..."
+                  required
+                ></textarea>
+              </div>
+
+              <hr class="my-4" />
+
+              <h6 class="fw-bold mb-1">Pilihan Jawaban</h6>
+              <p class="text-muted small mb-3">
+                Masukkan lima pilihan jawaban untuk setiap soal.
+              </p>
+
+              <div class="mb-3">
+                <label for="optionA" class="form-label fw-semibold"> A </label>
+                <input
+                  type="text"
+                  id="optionA"
+                  class="form-control"
+                  placeholder="Pilihan jawaban A"
+                  required
+                />
+              </div>
+
+              <div class="mb-3">
+                <label for="optionB" class="form-label fw-semibold"> B </label>
+                <input
+                  type="text"
+                  id="optionB"
+                  class="form-control"
+                  placeholder="Pilihan jawaban B"
+                  required
+                />
+              </div>
+
+              <div class="mb-3">
+                <label for="optionC" class="form-label fw-semibold"> C </label>
+                <input
+                  type="text"
+                  id="optionC"
+                  class="form-control"
+                  placeholder="Pilihan jawaban C"
+                  required
+                />
+              </div>
+
+              <div class="mb-3">
+                <label for="optionD" class="form-label fw-semibold"> D </label>
+                <input
+                  type="text"
+                  id="optionD"
+                  class="form-control"
+                  placeholder="Pilihan jawaban D"
+                  required
+                />
+              </div>
+
+              <div class="mb-4">
+                <label for="optionE" class="form-label fw-semibold"> E </label>
+                <input
+                  type="text"
+                  id="optionE"
+                  class="form-control"
+                  placeholder="Pilihan jawaban E"
+                  required
+                />
+              </div>
+
+              <hr class="my-4" />
+
+              <h6 class="fw-bold mb-3">Kunci Jawaban dan Pembahasan</h6>
+
+              <div class="mb-3">
+                <label for="correctAnswer" class="form-label">
+                  Jawaban Benar
+                </label>
+
+                <select id="correctAnswer" class="form-select" required>
+                  <option value="">Pilih kunci jawaban</option>
+                  <option value="A">A</option>
+                  <option value="B">B</option>
+                  <option value="C">C</option>
+                  <option value="D">D</option>
+                  <option value="E">E</option>
+                </select>
+              </div>
+
+              <div class="mb-2">
+                <label for="questionExplanation" class="form-label">
+                  Pembahasan
+                </label>
+
+                <textarea
+                  id="questionExplanation"
+                  class="form-control"
+                  rows="4"
+                  placeholder="Tuliskan penjelasan jawaban yang benar..."
+                  required
+                ></textarea>
+              </div>
+            </form>
+          </div>
+
+          <div class="modal-footer px-4 py-3">
+            <button type="button" class="btn btn-light" data-bs-dismiss="modal">
+              Batal
+            </button>
+
+            <button type="button" class="btn btn-primary" id="saveQuestionBtn">
+              <i class="bi bi-check-lg me-1"></i>
+              Simpan Soal
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL HAPUS -->
+    <div
+      class="modal fade"
+      id="deleteQuestionModal"
+      tabindex="-1"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 rounded-4">
+          <div class="modal-header">
+            <h5 class="modal-title fw-bold">Hapus Soal</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+
+          <div class="modal-body p-4">
+            <div class="text-center mb-3">
+              <i
+                class="bi bi-exclamation-circle text-danger"
+                style="font-size: 48px"
+              ></i>
+            </div>
+
+            <p class="text-center mb-2 fw-semibold">
+              Apakah kamu yakin ingin menghapus soal ini?
+            </p>
+
+            <p class="text-center text-muted small mb-0">
+              Soal yang masih digunakan dalam paket tidak dapat dihapus.
+            </p>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-light" data-bs-dismiss="modal">
+              Batal
+            </button>
+
+            <button type="button" class="btn btn-danger" id="confirmDeleteBtn">
+              Hapus Soal
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="../assets/supabase.js"></script>
+    <script src="../assets/admin-layout.js"></script>
+    <script src="../assets/manage-questions.js"></script>
+  </body>
+</html>
